@@ -55,35 +55,11 @@ The new mint's `MetadataPointer` points to the new mint, not the retired mint. T
 │           ├── mint.rs
 │           ├── authority.rs
 │           └── confidential.rs
-├── docs/
-│   ├── architecture.png
-│   ├── confidential-lifecycle.md
-│   └── seizure-vs-confidentiality.md
-└── scripts/
-    ├── fetch-token-2022-test-program.sh
-    ├── test.sh
-    └── format.sh
-```
-
-## How I run it
-
-I use the toolchain pinned in `rust-toolchain.toml` and install the matching Solana/Anchor build tools first. From the repository root:
-
-```bash
-./scripts/format.sh
-./scripts/test.sh
-```
-
-The test script fetches a pinned Token-2022 test runtime, verifies its Git blob hash, builds my Anchor SBF program, and runs the LiteSVM integration tests. The confidential tests need the Token-2022 runtime with `zk-ops`; LiteSVM's default Token-2022 builtin is not sufficient.
-
-I can also run the commands manually:
-
-```bash
-./scripts/fetch-token-2022-test-program.sh
-anchor build
-TOKEN_2022_PROGRAM_SO="$PWD/programs/token-22-ct/tests/fixtures/spl_token_2022.so" \
-TOKEN_22_CT_PROGRAM_SO="$PWD/target/deploy/token_22_ct.so" \
-cargo test -p token-22-ct -- --nocapture
+├─ docs/
+   ├── architecture.png
+   ├── confidential-lifecycle.md
+   └── seizure-vs-confidentiality.md
+    
 ```
 
 ## Integration-test coverage
@@ -111,5 +87,3 @@ Also, confidential transfers do not hide addresses, ownership, transaction timin
 ## Migration and safety
 
 Generation 2 is a new mint; creating it does not migrate Generation 1 holders automatically. Before using real funds, I need a reviewed redemption/cutover plan, reserve and supply accounting, holder communications, fee treatment, authority governance, and operational procedures for KYC and sanctions.
-
-This is a learning and engineering project, not an audited stablecoin. I do not deploy real funds until the full build, tests, authority review, validator compatibility checks, and independent security review are complete.
