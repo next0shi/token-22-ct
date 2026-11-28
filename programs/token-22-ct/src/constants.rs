@@ -1,10 +1,25 @@
-use anchor_lang::prelude::*;
+use anchor_spl::token_2022::spl_token_2022::extension::ExtensionType;
 
-#[constant]
-pub const COUNTER_SEED: &[u8] = b"counter";
+/// Instruction args are Borsh-encoded; the pod ciphertext types are not Borsh,
+/// so they cross the boundary as raw bytes.
+pub const AE_CIPHERTEXT_LEN: usize = 36;
+pub const ELGAMAL_CIPHERTEXT_LEN: usize = 64;
 
-#[constant]
-pub const HELLO_WORLD_LAMPORTS: u64 = 1;
+pub const REMITTANCE_EXTENSIONS: &[ExtensionType] = &[
+    ExtensionType::TransferFeeConfig,
+    ExtensionType::MetadataPointer,
+    ExtensionType::DefaultAccountState,
+    ExtensionType::MintCloseAuthority,
+];
 
-#[constant]
-pub const MAX_COUNT: u64 = 10;
+/// `ConfidentialTransferFeeConfig` is forced: Token-2022 rejects
+/// `TransferFeeConfig + ConfidentialTransferMint` without it.
+pub const CONFIDENTIAL_EXTENSIONS: &[ExtensionType] = &[
+    ExtensionType::TransferFeeConfig,
+    ExtensionType::MetadataPointer,
+    ExtensionType::DefaultAccountState,
+    ExtensionType::MintCloseAuthority,
+    ExtensionType::PermanentDelegate,
+    ExtensionType::ConfidentialTransferMint,
+    ExtensionType::ConfidentialTransferFeeConfig,
+];
