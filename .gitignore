@@ -6,3 +6,6 @@ node_modules
 test-ledger
 .yarn
 .surfpool
+
+# Downloaded Token-2022 zk-ops runtime fixture; fetched and hash-checked by scripts.
+/programs/token-22-ct/tests/fixtures/spl_token_2022.so
