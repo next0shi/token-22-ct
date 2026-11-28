@@ -4,7 +4,6 @@ I am building a Token-2022 remittance stablecoin in Rust and Anchor. This reposi
 
 The project keeps my existing Anchor workspace and program ID. The on-chain program is in `programs/token-22-ct/`; the integration tests run against LiteSVM and a Token-2022 runtime that supports confidential-transfer (`zk-ops`) instructions.
 
-## Architecture at a glance
 
 ![Token-2022 remittance stablecoin tests](docs/token22_tests.png)
 
